@@ -106,6 +106,14 @@ dane1 <- dane %>%
 colSums(is.na(dane1))
 ```
 
+```{r}
+write.csv(dane1, "dane1.csv", row.names = FALSE)
+```
+
+```{r}
+dane1 <- read.csv("dane_oczyszczone.csv")
+```
+
 
 
 ## 3.2 Spójność danych 
