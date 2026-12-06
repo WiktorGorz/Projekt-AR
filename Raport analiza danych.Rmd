@@ -108,4 +108,34 @@ dane_czyste <- dane %>%
 ## 3.2 Spójność danych 
 
 -W danych numerycznych czy nie ma brudnych danych (liczba ofiar np. liczba na minusie itd.)
+```{r}
+summary(dane[, c("Number_of_Casualties", "Number_of_Vehicles", "Latitude", "Longitude")])
+```
+
+- Czy są wypadki z ofiarami, ale bez pojazdów?
+```{r}
+dane %>% 
+  select(Index, Number_of_Casualties, Number_of_Vehicles) %>%
+  filter(Number_of_Casualties > 0 & Number_of_Vehicles == 0) 
+```
+
+Czy są wypadki z 1 pojazdem i wieloma ofiarami? 
+```{r}
+dane %>% 
+  select(Index, Number_of_Casualties, Number_of_Vehicles,Vehicle_Type) %>%
+  filter(Number_of_Casualties > 5 & Number_of_Vehicles==1 & Vehicle_Type == "Car") 
+```
+
+```{r}
+ggplot(dane, aes(y = Number_of_Casualties)) +
+  geom_boxplot(fill = "lightblue") +
+  theme_minimal() +
+  labs(title = "Rozkład liczby ofiar (Number_of_Casualties)")
+
+```
+
+
+
+
+
 
