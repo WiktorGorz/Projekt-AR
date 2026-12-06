@@ -9,6 +9,7 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 library(tidyverse)
 library(naniar)
+library(lubridate)
 # wczytywanie danych
 dane <- read.csv("accident_data.csv")
 ```
@@ -92,8 +93,13 @@ rowSums(is.na(dane))
 ```
 
 ```{r}
+dane$Accident.Date <- ymd(dane$Accident.Date)
+```
+
+
+```{r}
 dane1 <- dane %>%
-  filter(!is.na(Latitude) & !is.na(Longitude)) %>%
+  filter(!is.na(Latitude) & !is.na(Longitude) & year(Accident.Date) < 2023) %>%
    mutate(
     Road_Surface_Conditions = ifelse(is.na(Road_Surface_Conditions), "Nieznany", Road_Surface_Conditions),
     Road_Type = ifelse(is.na(Road_Type), "Nieznany", Road_Type),
@@ -111,7 +117,7 @@ write.csv(dane1, "dane1.csv", row.names = FALSE)
 ```
 
 ```{r}
-dane1 <- read.csv("dane_oczyszczone.csv")
+dane1 <- read.csv("dane1.csv")
 ```
 
 
