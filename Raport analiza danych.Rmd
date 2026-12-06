@@ -12,7 +12,6 @@ library(naniar)
 # wczytywanie danych
 dane <- read.csv("accident_data.csv")
 ```
-
 # 1.Wprowadzenie
 # 2.Opis danych
 # 3.Porządkowanie i czyszczenie danych
@@ -21,6 +20,31 @@ Liczba braków danych to `r n_miss(dane)`, co stanowi `r pct_miss(dane)`% wszyst
 ```{r}
 dane[] <- lapply(dane, function(x) ifelse(trimws(x) == "", NA, x))
 ```
+
+```{r}
+names((dane))
+```
+
+```{r}
+colnames(dane) <- c(
+  "Indeks",                  # 1. Index
+  "Powaga_Wypadku",          # 2. Accident_Severity
+  "Data_Wypadku",            # 3. Accident.Date
+  "Szerokosc_Geograficzna",  # 4. Latitude
+  "Warunki_Oswietlenia",     # 5. Light_Conditions
+  "Dzielnica",               # 6. District.Area
+  "Dlugosc_Geograficzna",    # 7. Longitude
+  "Liczba_Ofiar",            # 8. Number_of_Casualties
+  "Liczba_Pojazdow",         # 9. Number_of_Vehicles
+  "Stan_Nawierzchni_Drogi",  # 10. Road_Surface_Conditions
+  "Typ_Drogi",               # 11. Road_Type
+  "Obszar_Miejski_Wiejski",  # 12. Urban_or_Rural_Area
+  "Warunki_Pogodowe",        # 13. Weather_Conditions
+  "Typ_Pojazdu"              # 14. Vehicle_Type
+  )
+```
+
+
 
 
 ```{r}
@@ -55,9 +79,33 @@ gg_miss_span(dane,
              span_every = 1,
              facet = Weather_Conditions)
 ```
-## 2.1 Sprawdzić braki danych
+## 3.1 Sprawdzić braki danych
+```{r}
+sum(is.na(dane))
+```
+```{r}
+colSums(is.na(dane))
+```
 
-## 2.2 Spójność danych 
+```{r}
+rowSums(is.na(dane))
+```
+
+```{r}
+dane_czyste <- dane %>%
+  filter(!is.na(Latitude) & !is.na(Longitude)) %>%
+   mutate(
+    Road_Surface_Conditions = ifelse(is.na(Road_Surface_Conditions), "Nieznany", Road_Surface_Conditions),
+    Road_Type = ifelse(is.na(Road_Type), "Nieznany", Road_Type),
+    Weather_Conditions = ifelse(is.na(Weather_Conditions), "Nieznana", Weather_Conditions),
+    Urban_or_Rural_Area = ifelse(is.na(Urban_or_Rural_Area), "Nieznany", Urban_or_Rural_Area)
+  )
+```
+
+
+
+
+## 3.2 Spójność danych 
 
 -W danych numerycznych czy nie ma brudnych danych (liczba ofiar np. liczba na minusie itd.)
 
